@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnVault - Master Credit Card Bonuses & Bank Rewards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4d2e;
+            --accent: #d4af37;
+            --dark: #0f2419;
+            --cream: #faf8f3;
+            --gray: #5a6c57;
+            --light-gray: #e8e6df;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 36, 25, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--cream);
+            text-decoration: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .nav-button {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.6rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-email {
+            color: var(--cream);
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--light-gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 1rem 3rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--dark);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            border: 2px solid var(--light-gray);
+            background: var(--cream);
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: white;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .form-button:hover {
+            background: var(--dark);
+        }
+
+        .form-toggle {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .form-toggle a {
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #f5c6cb;
+            font-size: 0.9rem;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            padding: 6rem 2rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--light-gray);
+            text-align: center;
+        }
+
+        .stat-card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+        }
+
+        .tracker-section {
+            background: white;
+            padding: 3rem;
+            border: 1px solid var(--light-gray);
+            margin-bottom: 2rem;
+        }
+
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tracker-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .add-button {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .add-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .churns-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .churn-card {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .churn-info {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .churn-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .churn-detail {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .churn-detail strong {
+            color: var(--dark);
+        }
+
+        .churn-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        .churn-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .churn-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .churn-status.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .churn-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-direction: column;
+        }
+
+        .churn-action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-complete {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-complete:hover {
+            background: var(--dark);
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 1.2rem;
+        }
+
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .strategy-card {
+            background: white;
+            border: 1px solid var(--light-gray);
+            padding: 2.5rem;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s ease;
+        }
+
+        .strategy-card:hover::before {
+            height: 100%;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .strategy-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .strategy-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .strategy-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .strategy-points {
+            list-style: none;
+        }
+
+        .strategy-points li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        .strategy-points li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #f0ad4e;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .warning-title {
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-text {
+            color: #856404;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: var(--light-gray);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-disclaimer {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .footer-legal {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .churn-card {
+                grid-template-columns: 1fr;
+            }
+
+            .tracker-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-logo" onclick="showHome()">ChurnVault</a>
+        <div class="nav-links">
+            <a href="#strategies" class="nav-link public-only">Strategies</a>
+            <a href="#" class="nav-link public-only" onclick="showLogin()">Login</a>
+            <div class="user-info auth-only hidden">
+                <span class="user-email" id="userEmail"></span>
+                <button class="nav-button" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Public Content -->
+    <div id="publicContent">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">Financial Optimization</div>
+                <h1>Master the Art of Churning</h1>
+                <p>Unlock six-figure rewards through strategic credit card churning, bank bonuses, and brokerage promotions</p>
+                <a href="#" class="cta-button" onclick="showLogin()">Start Tracking →</a>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">$50K+</span>
+                        <span class="stat-label">Average Annual Value</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">15-20</span>
+                        <span class="stat-label">Cards Per Year</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5/24</span>
+                        <span class="stat-label">Chase Rule Limit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategies Section -->
+        <section class="section" id="strategies">
+            <div class="section-header">
+                <div class="section-tag">Core Strategies</div>
+                <h2 class="section-title">Proven Churning Methods</h2>
+                <p class="section-subtitle">These battle-tested strategies will maximize your rewards while maintaining a healthy credit profile</p>
+            </div>
+
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <div class="strategy-icon">💳</div>
+                    <h3 class="strategy-title">Credit Card Churning</h3>
+                    <p class="strategy-description">Systematically apply for premium credit cards with high signup bonuses, meet minimum spending requirements, and cancel or downgrade before annual fees hit.</p>
+                    <ul class="strategy-points">
+                        <li>Target cards with 80,000+ point bonuses</li>
+                        <li>Space applications 2-3 months apart</li>
+                        <li>Track 5/24 rule for Chase cards carefully</li>
+                        <li>Use manufactured spending for MSR</li>
+                        <li>Downgrade instead of canceling when possible</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <div class="strategy-icon">🏦</div>
+                    <h3 class="strategy-title">Bank Bonus Arbitrage</h3>
+                    <p class="strategy-description">Open checking and savings accounts with substantial signup bonuses, maintain minimum balances for the required period, then close or transfer funds.</p>
+                    <ul class="strategy-points">
+                        <li>Chase, Citi, and regional banks offer $200-$1,000</li>
+                        <li>Read fine print on direct deposit requirements</li>
+                        <li>ACH transfers often count as "direct deposits"</li>
+                        <li>Track 90-180 day holding periods</li>
+                        <li>Aim for 5-8 bank bonuses annually</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <div class="strategy-icon">📈</div>
+                    <h3 class="strategy-title">Brokerage Promotions</h3>
+                    <p class="strategy-description">Transfer assets between brokerages to collect cash bonuses and promotional offers, optimizing timing for maximum returns.</p>
+                    <ul class="strategy-points">
+                        <li>Schwab, Fidelity, E*TRADE offer $100-$2,500+</li>
+                        <li>Bonuses scale with transfer amount ($10K-$1M+)</li>
+                        <li>ACAT transfers preserve cost basis</li>
+                        <li>Watch for 12-month holding requirements</li>
+                        <li>Rotate between 3-4 brokers annually</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-title">⚠️ Important Credit Considerations</div>
+                <p class="warning-text">Churning impacts your credit score short-term. New applications cause hard inquiries (5-10 points each), and reduced average age of accounts can lower scores by 10-30 points. However, increased total credit and on-time payments typically offset this within 6-12 months. Never carry balances—interest negates all rewards. This strategy requires excellent credit (720+) and disciplined spending habits.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard (Hidden by default) -->
+    <div id="dashboard" class="dashboard">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">My Churning Dashboard</h1>
+            <p class="dashboard-subtitle">Track all your credit cards, bank bonuses, and brokerage accounts in one place</p>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <span class="stat-card-value" id="totalChurns">0</span>
+                <span class="stat-card-label">Active Churns</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card-value" id="totalValue">$0</span>
+                <span class="stat-card-label">Total Value Earned</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card-value" id="completedChurns">0</span>
+                <span class="stat-card-label">Completed</span>
+            </div>
+        </div>
+
+        <div class="tracker-section">
+            <div class="tracker-header">
+                <h2 class="tracker-title">My Churns</h2>
+                <button class="add-button" onclick="showAddChurnModal()">+ Add New Churn</button>
+            </div>
+            <div class="churns-grid" id="churnsGrid">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💳</div>
+                    <p class="empty-state-text">No churns tracked yet. Add your first one to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            <h2 class="modal-title" id="authTitle">Login to Your Account</h2>
+            <div id="authError"></div>
+            
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="authEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="authPassword" required minlength="6">
+                </div>
+                <button type="submit" class="form-button" id="authSubmit">Login</button>
+            </form>
+            
+            <div class="form-toggle">
+                <span id="authToggleText">Don't have an account?</span>
+                <a onclick="toggleAuthMode()">Sign up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Churn Modal -->
+    <div id="addChurnModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeAddChurnModal()">&times;</button>
+            <h2 class="modal-title">Add New Churn</h2>
+            
+            <form id="addChurnForm" onsubmit="addChurn(event)">
+                <div class="form-group">
+                    <label class="form-label">Type</label>
+                    <select class="form-input" id="churnType" required>
+                        <option value="credit-card">Credit Card</option>
+                        <option value="bank-bonus">Bank Bonus</option>
+                        <option value="brokerage">Brokerage</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Name (e.g., Chase Sapphire Preferred)</label>
+                    <input type="text" class="form-input" id="churnName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bonus Value ($)</label>
+                    <input type="number" class="form-input" id="churnValue" required min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Application Date</label>
+                    <input type="date" class="form-input" id="churnDate" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Minimum Spend Required ($)</label>
+                    <input type="number" class="form-input" id="churnMinSpend" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Deadline</label>
+                    <input type="date" class="form-input" id="churnDeadline">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea class="form-input" id="churnNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="form-button">Add Churn</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-disclaimer">
+            ChurnVault is an educational resource for financial optimization strategies. We are not financial advisors, and this content does not constitute financial advice. Credit card churning involves risks including potential credit score impact, account closures, and bonus forfeiture. Results vary based on individual credit profiles, spending patterns, and issuer policies.
+        </div>
+        <div class="footer-legal">
+            Educational purposes only • Not financial advice • 2026 ChurnVault
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase configuration - REPLACE THESE WITH YOUR OWN VALUES
+        const firebaseConfig = {
+  apiKey: "AIzaSyCQcFRCugYP2GmmmTfqCP4yRLo3vyoN4kw",
+  authDomain: "churningvault.firebaseapp.com",
+  projectId: "churningvault",
+  storageBucket: "churningvault.firebasestorage.app",
+  messagingSenderId: "355300924576",
+  appId: "1:355300924576:web:5009f926eeca3ee55dfdc5",
+  measurementId: "G-QK32M99Z2V"
+};
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        let currentUser = null;
+        let isLoginMode = true;
+
+        // Auth state observer
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                currentUser = user;
+                showDashboard();
+                updateAuthUI(true);
+                loadChurns();
+            } else {
+                currentUser = null;
+                showHome();
+                updateAuthUI(false);
+            }
+        });
+
+        function updateAuthUI(isAuthenticated) {
+            const publicOnly = document.querySelectorAll('.public-only');
+            const authOnly = document.querySelectorAll('.auth-only');
+            
+            if (isAuthenticated) {
+                publicOnly.forEach(el => el.classList.add('hidden'));
+                authOnly.forEach(el => el.classList.remove('hidden'));
+                document.getElementById('userEmail').textContent = currentUser.email;
+            } else {
+                publicOnly.forEach(el => el.classList.remove('hidden'));
+                authOnly.forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+            document.getElementById('authError').innerHTML = '';
+        }
+
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            if (isLoginMode) {
+                document.getElementById('authTitle').textContent = 'Login to Your Account';
+                document.getElementById('authSubmit').textContent = 'Login';
+                document.getElementById('authToggleText').textContent = "Don't have an account?";
+            } else {
+                document.getElementById('authTitle').textContent = 'Create Your Account';
+                document.getElementById('authSubmit').textContent = 'Sign Up';
+                document.getElementById('authToggleText').textContent = 'Already have an account?';
+            }
+        }
+
+        async function handleAuth(event) {
+            event.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+            const errorDiv = document.getElementById('authError');
+
+            try {
+                if (isLoginMode) {
+                    await auth.signInWithEmailAndPassword(email, password);
+                } else {
+                    await auth.createUserWithEmailAndPassword(email, password);
+                }
+                closeAuthModal();
+            } catch (error) {
+                errorDiv.innerHTML = `<div class="error-message">${error.message}</div>`;
+            }
+        }
+
+        async function logout() {
+            try {
+                await auth.signOut();
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+        }
+
+        function showHome() {
+            document.getElementById('publicContent').style.display = 'block';
+            document.getElementById('dashboard').classList.remove('active');
+        }
+
+        function showDashboard() {
+            document.getElementById('publicContent').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+        }
+
+        function showAddChurnModal() {
+            document.getElementById('addChurnModal').classList.add('active');
+        }
+
+        function closeAddChurnModal() {
+            document.getElementById('addChurnModal').classList.remove('active');
+            document.getElementById('addChurnForm').reset();
+        }
+
+        async function addChurn(event) {
+            event.preventDefault();
+
+            if (!currentUser) return;
+
+            const churnData = {
+                type: document.getElementById('churnType').value,
+                name: document.getElementById('churnName').value,
+                value: parseFloat(document.getElementById('churnValue').value),
+                applicationDate: document.getElementById('churnDate').value,
+                minSpend: parseFloat(document.getElementById('churnMinSpend').value) || 0,
+                deadline: document.getElementById('churnDeadline').value || null,
+                notes: document.getElementById('churnNotes').value,
+                status: 'pending',
+                userId: currentUser.uid,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                await db.collection('churns').add(churnData);
+                closeAddChurnModal();
+                loadChurns();
+            } catch (error) {
+                console.error('Error adding churn:', error);
+                alert('Failed to add churn. Please try again.');
+            }
+        }
+
+        async function loadChurns() {
+            if (!currentUser) return;
+
+            try {
+                const snapshot = await db.collection('churns')
+                    .where('userId', '==', currentUser.uid)
+                    .orderBy('createdAt', 'desc')
+                    .get();
+
+                const churnsGrid = document.getElementById('churnsGrid');
+                
+                if (snapshot.empty) {
+                    churnsGrid.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">💳</div>
+                            <p class="empty-state-text">No churns tracked yet. Add your first one to get started!</p>
+                        </div>
+                    `;
+                    updateStats(0, 0, 0);
+                    return;
+                }
+
+                let totalValue = 0;
+                let activeCount = 0;
+                let completedCount = 0;
+                let churnsHTML = '';
+
+                snapshot.forEach(doc => {
+                    const churn = doc.data();
+                    totalValue += churn.value;
+                    
+                    if (churn.status === 'completed') {
+                        completedCount++;
+                    } else if (churn.status === 'pending') {
+                        activeCount++;
+                    }
+
+                    const typeIcon = churn.type === 'credit-card' ? '💳' : 
+                                   churn.type === 'bank-bonus' ? '🏦' : '📈';
+
+                    churnsHTML += `
+                        <div class="churn-card">
+                            <div class="churn-info">
+                                <div class="churn-name">${typeIcon} ${churn.name}</div>
+                                <div class="churn-detail"><strong>Value:</strong> $${churn.value.toLocaleString()}</div>
+                                ${churn.minSpend ? `<div class="churn-detail"><strong>Min Spend:</strong> $${churn.minSpend.toLocaleString()}</div>` : ''}
+                                <div class="churn-detail"><strong>Applied:</strong> ${churn.applicationDate}</div>
+                                ${churn.deadline ? `<div class="churn-detail"><strong>Deadline:</strong> ${churn.deadline}</div>` : ''}
+                                ${churn.notes ? `<div class="churn-detail"><strong>Notes:</strong> ${churn.notes}</div>` : ''}
+                                <span class="churn-status ${churn.status}">${churn.status}</span>
+                            </div>
+                            <div class="churn-actions">
+                                ${churn.status === 'pending' ? `<button class="churn-action-btn btn-complete" onclick="updateChurnStatus('${doc.id}', 'completed')">Complete</button>` : ''}
+                                <button class="churn-action-btn btn-delete" onclick="deleteChurn('${doc.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                churnsGrid.innerHTML = churnsHTML;
+                updateStats(activeCount, totalValue, completedCount);
+
+            } catch (error) {
+                console.error('Error loading churns:', error);
+            }
+        }
+
+        function updateStats(active, total, completed) {
+            document.getElementById('totalChurns').textContent = active;
+            document.getElementById('totalValue').textContent = '$' + total.toLocaleString();
+            document.getElementById('completedChurns').textContent = completed;
+        }
+
+        async function updateChurnStatus(churnId, newStatus) {
+            try {
+                await db.collection('churns').doc(churnId).update({
+                    status: newStatus
+                });
+                loadChurns();
+            } catch (error) {
+                console.error('Error updating churn:', error);
+                alert('Failed to update churn status.');
+            }
+        }
+
+        async function deleteChurn(churnId) {
+            if (!confirm('Are you sure you want to delete this churn?')) return;
+
+            try {
+                await db.collection('churns').doc(churnId).delete();
+                loadChurns();
+            } catch (error) {
+                console.error('Error deleting churn:', error);
+                alert('Failed to delete churn.');
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href.startsWith('#strategies')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href === '#' ? '.hero' : href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
